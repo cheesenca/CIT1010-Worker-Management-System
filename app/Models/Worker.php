@@ -1,16 +1,19 @@
 <?php
-    namespace App\Models;
 
-    use Illuminate\Database\Eloquent\Factories\HasFactory;
-    use Illuminate\Database\Eloquent\Model;
-    use Illuminate\Database\Eloquent\Relations\BelongsTo;
+namespace App\Models;
 
-    class Worker extends Model {
-        use HasFactory;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
-        protected $table = 'workers';
+class Worker extends Model 
+{
+    use HasFactory;
 
-        public function wjob(): BelongsTo {
-            return $this->belongsTo(Wjob::class);
-        }
+    protected $table = 'workers';
+
+    public function position(): BelongsTo 
+    {
+        return $this->belongsTo(Position::class);
     }
+}

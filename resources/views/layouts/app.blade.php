@@ -65,15 +65,15 @@
                                 </nav>
                             </div>
 
-                            <a class="nav-link collapsed" href="#" data-bs-toggle="collapse" data-bs-target="#collapseJobs" aria-expanded="false" aria-controls="collapseJobs">
+                            <a class="nav-link collapsed" href="#" data-bs-toggle="collapse" data-bs-target="#collapsePositions" aria-expanded="false" aria-controls="collapsePositions">
                                 <div class="sb-nav-link-icon"><i class="lni lni-briefcase"></i></div>
-                                Jobs
+                                Positions
                                 <div class="sb-sidenav-collapse-arrow"><i class="fas fa-angle-down"></i></div>
                             </a>
-                            <div class="collapse" id="collapseJobs" aria-labelledby="headingOne" data-bs-parent="#sidenavAccordion">
+                            <div class="collapse" id="collapsePositions" aria-labelledby="headingOne" data-bs-parent="#sidenavAccordion">
                                 <nav class="sb-sidenav-menu-nested nav">
-                                    <a class="nav-link" href="/wjob">Data</a>
-                                    <a class="nav-link" href="/wjob/add/">Add New Data</a>
+                                    <a class="nav-link" href="/position">Data</a>
+                                    <a class="nav-link" href="/position/add/">Add New Data</a>
                                 </nav>
                             </div>
 
@@ -102,6 +102,7 @@
                             </div>
                         </div>
                     </div>
+                    
                     <div class="sb-sidenav-footer">
                         <div class="small">Logged in as:</div>
                         Admin
@@ -116,6 +117,7 @@
                         @yield('content')
                     </div>
                 </main>
+                
                 <footer class="py-4 bg-light mt-auto">
                     <div class="container-fluid px-4">
                         <div class="d-flex align-items-center justify-content-between small">
@@ -125,10 +127,38 @@
                 </footer>
             </div>
         </div>
+        
         <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js" crossorigin="anonymous"></script>
         <script src="https://cdn.jsdelivr.net/npm/simple-datatables@7.1.2/dist/umd/simple-datatables.min.js" crossorigin="anonymous"></script>
         <script src="https://use.fontawesome.com/releases/v6.3.0/js/all.js" crossorigin="anonymous"></script>
         <script src="/js/datatables-simple-demo.js"></script>
         <script src="/js/scripts.js"></script>
+        <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+        <script>
+            document.addEventListener('submit', function (event) {
+                const form = event.target;
+                if (!form.classList.contains('form-delete')) return;
+                event.preventDefault();
+
+                const detail = document.createElement('div');
+                Object.entries(JSON.parse(form.dataset.detail)).forEach(([label, value]) => {
+                    const row = document.createElement('div');
+                    row.textContent = label + ': ' + (value ?? '-');
+                    detail.appendChild(row);
+                });
+
+                Swal.fire({
+                    title: 'Delete this data?',
+                    html: detail,
+                    icon: 'warning',
+                    showCancelButton: true,
+                    confirmButtonColor: '#dc3545',
+                    confirmButtonText: 'Yes',
+                    cancelButtonText: 'Cancel'
+                }).then((result) => {
+                    if (result.isConfirmed) form.submit();
+                });
+            });
+        </script>
     </body>
 </html>

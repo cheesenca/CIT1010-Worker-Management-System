@@ -1,59 +1,60 @@
 <?php
-    namespace App\Http\Controllers;
 
-    use Illuminate\Http\Request;
-    use App\Models\Worker;
-    use App\Models\Wjob;
+namespace App\Http\Controllers;
 
-    class WorkerController extends Controller {
-        public function index() {
-            $workers = Worker::all(["id", "worker_code", "worker_name", "birthday", "phone_number", "salary", "wjob_id"]);
-            return view("worker/index", ["workers" => $workers]);
+use Illuminate\Http\Request;
+use App\Models\Worker;
+use App\Models\Position;
+
+class WorkerController extends Controller 
+{
+    public function index() 
+    {
+        $workers = Worker::all(["id", "worker_code", "worker_name", "birthday", "phone_number", "salary", "position_id"]);
+        return view("worker/index", ["workers" => $workers]);
+    }
+
+    public function add() 
+    {
+        $positions = Position::all(["id", "position_name"]);
+        return view("worker/form", ["positions" => $positions]);
+    }
+
+    public function update(string $id) 
+    {
+        $worker = Worker::find($id);
+        $positions = Position::all(["id", "position_name"]);
+        return view("worker/form", ["worker" => $worker, "positions" => $positions]);
+    }
+
+    public function save(Request $request) 
+    {
+        if (isset($request->id)) { 
+            $worker = Worker::find($request->id);
+        } else {
+            $worker = new Worker(); 
         }
 
-        public function add() {
-            $wjobs = Wjob::all(["id", "wjob_name"]);
-            return view("worker/form", [
-                "wjobs" => $wjobs,
-            ]);
-        }
+        $worker->worker_code = $request->worker_code;
+        $worker->worker_name = $request->worker_name;
+        $worker->birthday = $request->birthday;
+        $worker->phone_number = $request->phone_number;
+        $worker->salary = $request->salary;
+        $worker->position_id = $request->position;
 
-        public function update(string $id) {
-            $worker = Worker::find($id);
-            $wjobs = Wjob::all(["id", "wjob_name"]);
-            return view("worker/form", [
-                "worker" => $worker,
-                "wjobs" => $wjobs,
-            ]);
-        }
+        $worker->save();
 
-        public function save(Request $request) {
-            if (isset($request->id)) { 
-                $worker = Worker::find($request->id);
-            } 
-            else {
-                $worker = new Worker(); 
-            }
+        return redirect("/worker");
+    }
 
-            $worker->worker_code = $request->worker_code;
-            $worker->worker_name = $request->worker_name;
-            $worker->birthday = $request->birthday;
-            $worker->phone_number = $request->phone_number;
-            $worker->salary = $request->salary;
-            $worker->wjob_id = $request->wjob;
-            $worker->save();
-
+    public function delete(Request $request) 
+    {
+        if ($request->method() == "POST") {
+            Worker::find($request->id)->delete();
             return redirect("/worker");
-        }
-
-        public function delete(Request $request) {
-            if ($request->method() == "POST") {
-                Worker::find($request->id)->delete();
-                return redirect("/worker");
-            } 
-            else {
-                $worker = Worker::find($request->id);
-                return view("worker/delete", ["worker" => $worker]);
-            }
+        } else {
+            $worker = Worker::find($request->id);
+            return view("worker/delete", ["worker" => $worker]);
         }
     }
+}

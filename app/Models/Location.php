@@ -1,16 +1,19 @@
 <?php
-    namespace App\Models;
 
-    use Illuminate\Database\Eloquent\Factories\HasFactory;
-    use Illuminate\Database\Eloquent\Model;
-    use Illuminate\Database\Eloquent\Relations\BelongsToMany;
+namespace App\Models;
 
-    class Location extends Model {
-        use HasFactory;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 
-        protected $table = 'locations';
-        
-        public function divisions(): BelongsToMany {
-            return $this->belongsToMany(Division::class, "divisions_locations"); 
-        }
+class Location extends Model 
+{
+    use HasFactory;
+
+    protected $table = 'locations';
+    
+    public function divisions(): BelongsToMany 
+    {
+        return $this->belongsToMany(Division::class, "divisions_locations"); 
     }
+}
